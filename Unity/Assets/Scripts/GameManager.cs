@@ -47,4 +47,20 @@ public class GameManager : MonoBehaviour
             defeatedEnemies.Add(enemyID);
         }
     }
+
+    // Lock and key code
+    private HashSet<string> collectedKeys = new HashSet<string>();
+
+    public bool HasKey(string keyID)
+    {
+        return !string.IsNullOrEmpty(keyID) && collectedKeys.Contains(keyID);
+    }
+
+    public void CollectKey(string keyID)
+    {
+        if (!string.IsNullOrEmpty(keyID))
+        {
+            collectedKeys.Add(keyID);
+        }
+    }
 }
