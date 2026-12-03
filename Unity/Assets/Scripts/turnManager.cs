@@ -72,7 +72,7 @@ public class turnManager : MonoBehaviour
         onRoundEnded?.Invoke(won);
         StartCoroutine(WaitAndRun());
         if (won) SceneManager.LoadScene(GameManager.Instance.previousSceneName);
-        else SceneManager.LoadScene("MapScene");
+        else SceneManager.LoadScene("Menu");
         
     }
 
