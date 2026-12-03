@@ -54,7 +54,6 @@ public class enemyScript : MonoBehaviour
             : Vector2.down;
 
         currentDir = homeDir;
-        FaceDirection(currentDir);
 
         if (player == null)
         {
@@ -80,7 +79,6 @@ public class enemyScript : MonoBehaviour
         switch (currentState)
         {
             case State.Idle:
-                FaceDirection(homeDir);
                 break;
             case State.Chasing:
                 MoveToward(lastSeenPosition);
@@ -100,7 +98,6 @@ public class enemyScript : MonoBehaviour
                 if (Vector2.Distance(transform.position, homePosition) <= 0.05f)
                 {
                     transform.position = homePosition;
-                    FaceDirection(homeDir);
                     currentState = State.Idle;
                 }
 
@@ -148,42 +145,11 @@ public class enemyScript : MonoBehaviour
         {
             Vector2 desiredDir = delta.normalized;
             Vector2 smoothedDir = Vector2.Lerp(currentDir, desiredDir, turnSpeed * Time.deltaTime).normalized;
-            FaceDirection(smoothedDir);
         }
 
         transform.position = Vector2.MoveTowards(currentPos, destination, moveSpeed * Time.deltaTime);
     }
 
-    private void FaceDirection(Vector2 dir)
-    {
-        if (dir.sqrMagnitude <= 0.0001f) return;
-
-        currentDir = dir.normalized;
-
-        if (spriteRenderer == null || directionalSprites == null || directionalSprites.Length < 4)
-        {
-            return;
-        }
-
-        int spriteIndex = DirectionToSpriteIndex(currentDir);
-        if (spriteIndex >= 0 && spriteIndex < directionalSprites.Length && directionalSprites[spriteIndex] != null)
-        {
-            spriteRenderer.sprite = directionalSprites[spriteIndex];
-        }
-    }
-
-    private int DirectionToSpriteIndex(Vector2 dir)
-    {
-        // Pick whichever axis (X or Y) has stronger magnitude to choose one of the 4 sprites
-        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
-        {
-            return dir.x > 0f ? 2 : 3; // 2: Right, 3: Left
-        }
-        else
-        {
-            return dir.y > 0f ? 1 : 0; // 1: Up, 0: Down
-        }
-    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
