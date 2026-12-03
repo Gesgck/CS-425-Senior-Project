@@ -9,8 +9,7 @@ namespace cardScripts
         public CardType cardType;
         public int cardCost;
         public int cardHealth;
-        public int cardDmgMin;
-        public int cardDmgMax;
+        public int cardDmg;
         public DamageType damageType;
         public Sprite cardSprite;
 
@@ -23,7 +22,15 @@ namespace cardScripts
         }
         public enum DamageType
         {
-            Fire
+            Burning,
+            Blast,
+            Slow,
+            Freeze,
+            Heal,
+            Poison,
+            Shock,
+            Damage,
+            DamageUp
         }
     }
 }

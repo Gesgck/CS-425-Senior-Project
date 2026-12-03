@@ -1,12 +1,12 @@
 using UnityEngine;
 using cardScripts;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 public class deckManager : MonoBehaviour
 {
     public Stack<Card> cards = new Stack<Card>();
     public List<Card> discards = new List<Card>();
+    private handManager hand; 
 
     [SerializeField] private int startingHandSize = 5;
 
@@ -26,11 +26,23 @@ public class deckManager : MonoBehaviour
         Card[] loaded = Resources.LoadAll<Card>("cardData");
         buildDrawPile(new List<Card>(loaded));
 
-        handManager hand = FindAnyObjectByType<handManager>();
+        hand = FindAnyObjectByType<handManager>();
+        hand.onCardPlayed += handleCardPlayed;
+
         for (int i = 0; i < startingHandSize; i++)
         {
             drawCard(hand);
         }
+    }
+
+    void OnDestroy()
+    {
+        if (hand != null) hand.onCardPlayed -= handleCardPlayed;
+    }
+
+    private void handleCardPlayed(Card playedCard)
+    {
+        drawCard(hand);
     }
 
     public Card drawCard(handManager hand)

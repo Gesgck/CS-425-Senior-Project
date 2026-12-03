@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::cardScripts.Card
   cardName: TestCard2
   cardType: 0
-  cardCost: 1
+  cardCost: 3
   cardHealth: 5
-  cardDmgMin: 1
-  cardDmgMax: 3
+  cardDmg: 12
   damageType: 0
+  cardSprite: {fileID: 0}

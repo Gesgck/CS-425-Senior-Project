@@ -16,6 +16,6 @@ MonoBehaviour:
   cardType: 1
   cardCost: 2
   cardHealth: 5
-  cardDmgMin: 2
-  cardDmgMax: 2
-  damageType: 0
+  cardDmg: 3
+  damageType: 5
+  cardSprite: {fileID: 0}
