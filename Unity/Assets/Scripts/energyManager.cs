@@ -43,4 +43,10 @@ public class energyManager : MonoBehaviour
         if (energyText != null) energyText.text = $"{currentEnergy}/{maxEnergy}";
         onEnergyChanged?.Invoke(currentEnergy, maxEnergy);
     }
+    
+    public void gain(int amount)
+    {
+        currentEnergy = Mathf.Min(currentEnergy + amount, maxEnergy);
+        notifyChanged();
+    }
 }

@@ -30,7 +30,8 @@ namespace cardScripts
             Poison,
             Shock,
             Damage,
-            DamageUp
+            DamageUp,
+            EnergyUp
         }
     }
 }

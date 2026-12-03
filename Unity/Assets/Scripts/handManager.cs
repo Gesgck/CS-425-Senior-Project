@@ -18,15 +18,15 @@ public class handManager : MonoBehaviour
     public RectTransform playArea;
     public event Action<Card> onCardPlayed;
     public energyManager energy;
+    public playerCombatant player;
 
     [HideInInspector] public GameObject draggedCard;
 
     void Start()
     {
         if (energy == null) energy = FindAnyObjectByType<energyManager>();
-        if (energy == null) Debug.LogWarning("handManager: no energyManager found, cards will play for free", this);
-
         if (deckManager == null) deckManager = FindAnyObjectByType<deckManager>();
+        if (player == null) player = FindAnyObjectByType<playerCombatant>();
     }
 
     public void addCardToHand(Card card)
@@ -76,8 +76,18 @@ public class handManager : MonoBehaviour
         return true;
     }
 
+    public void discardHand()
+    {
+        foreach (GameObject c in new List<GameObject>(hand))
+        {
+            if (c == null) continue;
+            removeCardFromHand(c.GetComponent<cardDisplay>().cardData);
+        }
+    }
+
     private bool canPlay(Card card)
     {
+        if (player != null && !player.isActing) return false;
         return energy == null || energy.canAfford(card.cardCost);
     }
 
