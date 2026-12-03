@@ -6,7 +6,7 @@ public class KeyScript : MonoBehaviour
 
     private void Start()
     {
-        // Destroy if picked up
+        // Destroy if already picked up
         if (GameManager.Instance != null && GameManager.Instance.HasKey(keyID))
         {
             Destroy(gameObject);
