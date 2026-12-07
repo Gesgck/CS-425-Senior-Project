@@ -190,14 +190,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   uniqueEnemyID: 0
-  moveSpeed: 5
+  moveSpeed: 8
   turnSpeed: 10
   spriteRenderer: {fileID: 2871344790476727514}
   directionalSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: -8502404597297824654, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -1688835325387430261, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -2241668564501896960, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -4135264425914272680, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
   currentDir: {x: 1, y: 0}
 --- !u!61 &5599833460263413199
 BoxCollider2D:
