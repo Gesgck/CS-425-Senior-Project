@@ -82,6 +82,7 @@ public class enemyScript : MonoBehaviour
                 break;
             case State.Chasing:
                 MoveToward(lastSeenPosition);
+                UpdateVisionConeAim();
                 if (!CanSeePlayer() && Vector2.Distance(transform.position, lastSeenPosition) <= 0.05f)
                 {
                     currentState = State.Searching;
@@ -98,11 +99,25 @@ public class enemyScript : MonoBehaviour
                 if (Vector2.Distance(transform.position, homePosition) <= 0.05f)
                 {
                     transform.position = homePosition;
+                    currentDir = homeDir;
                     currentState = State.Idle;
                 }
 
                 MoveToward(homePosition);
                 break;
+        }
+    }
+    private void UpdateVisionConeAim()
+    {
+        Vector2 currentPos = transform.position;
+        Vector2 desiredDir;
+
+        // Snap toward the player
+        desiredDir = lastSeenPosition - currentPos;
+      
+        if (desiredDir.sqrMagnitude > 0.0001f)
+        {
+            currentDir = desiredDir.normalized;
         }
     }
 
