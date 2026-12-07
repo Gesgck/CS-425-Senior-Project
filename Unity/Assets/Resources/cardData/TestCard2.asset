@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 243a585a16d62cc499dd8f013522b25b, type: 3}
   m_Name: TestCard2
   m_EditorClassIdentifier: Assembly-CSharp::cardScripts.Card
-  cardName: TestCard2
+  cardName: Explode
   cardType: 0
-  cardCost: 1
+  cardCost: 3
   cardHealth: 5
-  cardDmgMin: 1
-  cardDmgMax: 3
-  damageType: 0
+  cardDmg: 12
+  damageType: 1
+  cardSprite: {fileID: 0}

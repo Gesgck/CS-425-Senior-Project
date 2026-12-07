@@ -1,6 +1,8 @@
+using System;
 using UnityEngine;
 using cardScripts;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 
@@ -13,8 +15,19 @@ public class handManager : MonoBehaviour
     public float horCardSpace = 118f;
     public float vertCardSpace = 38f;
     public List<GameObject> hand = new List<GameObject>(); // list of cards in hand
+    public RectTransform playArea;
+    public event Action<Card> onCardPlayed;
+    public energyManager energy;
+    public playerCombatant player;
 
     [HideInInspector] public GameObject draggedCard;
+
+    void Start()
+    {
+        if (energy == null) energy = FindAnyObjectByType<energyManager>();
+        if (deckManager == null) deckManager = FindAnyObjectByType<deckManager>();
+        if (player == null) player = FindAnyObjectByType<playerCombatant>();
+    }
 
     public void addCardToHand(Card card)
     {
@@ -44,6 +57,38 @@ public class handManager : MonoBehaviour
         }
         updateHandLayout();
 
+    }
+
+    public bool playCard(GameObject card)
+    {
+        if (playArea == null || Mouse.current == null) return false;
+
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        if (!RectTransformUtility.RectangleContainsScreenPoint(playArea, mousePos, null))
+            return false;
+
+        Card card2 = card.GetComponent<cardDisplay>().cardData;
+        if (!canPlay(card2)) return false;
+        if (energy != null) energy.spend(card2.cardCost);
+
+        removeCardFromHand(card2);
+        onCardPlayed?.Invoke(card2);
+        return true;
+    }
+
+    public void discardHand()
+    {
+        foreach (GameObject c in new List<GameObject>(hand))
+        {
+            if (c == null) continue;
+            removeCardFromHand(c.GetComponent<cardDisplay>().cardData);
+        }
+    }
+
+    private bool canPlay(Card card)
+    {
+        if (player != null && !player.isActing) return false;
+        return energy == null || energy.canAfford(card.cardCost);
     }
 
      private float slotX(int i, int n)
