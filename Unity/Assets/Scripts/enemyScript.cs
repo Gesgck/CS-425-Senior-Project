@@ -103,6 +103,7 @@ public class enemyScript : MonoBehaviour
                     transform.position = homePosition;
                     currentDir = homeDir;
                     currentState = State.Idle;
+                    UpdateFacingSprite(currentDir);
                 }
 
                 MoveToward(lastSeenPosition);
