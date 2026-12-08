@@ -3,21 +3,30 @@ title: Start
 
 ---
 
-<<declare $xp = 0>>
-Panam: This title screen music is amazing
-Panam: What are your thoughts?
--> Great!
--> Say that again 
-    Panam: I will not be repeating myself!
-    Panam: But fine, for testing options I'll give you experience
-    <<set $xp = $xp + 1>>
-Panam: Perfect!
-Narrator: You have {$xp} experience!
--> Hip Hip!
-    Panam: Hooray!
--> Aw man...
-    Panam: S-stop being so...s-s-sad.....
+Lucon: It has been centuries since we have seen true light #line:Start-Lucon-01
+Lucon: We are enveloped in the complete darkness that is the Interplanetary Confederation #line:Start-Lucon-02
+Lucon: And they will not stop until they have enslaved every populous of every star system #line:Start-Lucon-03
+Lucon: Is this what you want? #line:Start-Lucon-04
+Lucon: Your sons and daughters living the same life you lived? #line:Start-Lucon-05
+Lucon: No! #line:Start-Lucon-06
+Lucon: You have the wake up T #line:Start-Lucon-07
 
-Narrator: Now onto the mission!
-<<LoadScene>>
+<<LoadScene DialogScene>>
+===
+
+
+title: Awake
+---
+
+<<declare $username = "">>
+Narrator: You regain consciousness and you feel something tight around your body
+Narrator: An unfamiliar feeling 
+Narrator: What is your name?
+-> Titus
+    <<set $username = "Titus">>
+-> Thalia 
+    <<set $username = "Thalia">>
+
+Narrator: Goodluck {$username}...
+<<LoadScene MapScene>>
 ===

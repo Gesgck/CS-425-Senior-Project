@@ -1,15 +1,19 @@
-﻿{
-    "projectFileVersion": 4,
-    "sourceFiles": [
-        "**/*.yarn"
-    ],
-    "excludeFiles": [
-        "**/*~/*",
-        "./Samples/Yarn Spinner*/*"
-    ],
-    "localisation": {},
-    "baseLanguage": "en",
-    "compilerOptions": {
-        "diagnosticsSeverity": {}
+{
+  "projectFileVersion": 4,
+  "sourceFiles": [
+    "**/*.yarn"
+  ],
+  "excludeFiles": [
+    "**/*~/*",
+    "./Samples/Yarn Spinner*/*"
+  ],
+  "localisation": {
+    "en": {
+      "assets": "..\\audio"
     }
+  },
+  "baseLanguage": "en",
+  "compilerOptions": {
+    "diagnosticsSeverity": {}
+  }
 }
