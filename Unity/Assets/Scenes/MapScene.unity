@@ -16312,7 +16312,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 12.34, y: -0.41, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2933743, y: 1.2933743, z: 1.2933743}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -16379,7 +16379,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3283515488775027532, guid: 1d8d93ec6825bb44b85db5446125af2e, type: 3}
+  m_Sprite: {fileID: 3536530938591342608, guid: cd6838e8ed6433f4c8037d7cd693c0ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -16427,13 +16427,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 1.58, y: 3.27}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.95, y: 3.95}
+  m_Size: {x: 1.63, y: 3.26}
   m_EdgeRadius: 0
 --- !u!50 &269606065
 Rigidbody2D:
@@ -16500,13 +16500,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 1.58, y: 3.27}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4, y: 4}
+  m_Size: {x: 1.62, y: 3.26}
   m_EdgeRadius: 0
 --- !u!114 &269606067
 MonoBehaviour:
@@ -24684,8 +24684,8 @@ Tilemap:
   - first: {x: -5, y: 40, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -24704,8 +24704,8 @@ Tilemap:
   - first: {x: -5, y: 41, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -24744,8 +24744,8 @@ Tilemap:
   - first: {x: -5, y: 42, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -24753,15 +24753,15 @@ Tilemap:
       m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 624
+  - m_RefCount: 627
     m_Data: {fileID: 11400000, guid: ae906b626702469478bbdb0ac4020389, type: 2}
-  - m_RefCount: 3
-    m_Data: {fileID: 11400000, guid: 6b1e4b53ef8e15d49b2654c956048231, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileSpriteArray:
-  - m_RefCount: 624
+  - m_RefCount: 627
     m_Data: {fileID: -8873684348955571440, guid: eca0577e478481d4a988acd734b0808d, type: 3}
-  - m_RefCount: 3
-    m_Data: {fileID: -3499683867617040984, guid: 8002004754f60454e940043ac512ae17, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 627
     m_Data:
