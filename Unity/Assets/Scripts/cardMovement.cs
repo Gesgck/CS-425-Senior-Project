@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class cardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
+public class cardMovement : MonoBehaviour, IDragHandler, IPointerUpHandler, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
     private enum cardState {Idle, Hover, Drag}
     private cardState currentState = cardState.Idle;
@@ -94,7 +94,6 @@ public class cardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
                 if (hand != null) hand.refreshLayers();
             }
         }
-
     }
 
     void OnDisable()
@@ -173,12 +172,21 @@ public class cardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
 
     private void returnToHand()
     {
+        bool wasDragged = currentState == cardState.Drag;
+
         currentState = cardState.Idle;
         keepOnTop = true;
         
         rectTransform.localScale = originalScale;
         if (glowEffect != null) glowEffect.SetActive(false);
         
+        if (hand == null) return;
+
+        if (wasDragged && hand.playCard(gameObject))
+        {
+            return;
+        }
+
         if (hand != null) {
             if (hand.draggedCard == gameObject) hand.draggedCard = null;
             hand.updateHandLayout();

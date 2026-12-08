@@ -16,4 +16,17 @@ public class TestSceneScript: MonoBehaviour
             SceneManager.LoadScene("MapScene");
         }
     }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
+        {
+            GameManager.Instance.ChangeScene("TestScene");
+        }
+    }
+
+    public void ReturnToMenu()
+    {
+        SceneManager.LoadScene("Menu");
+    }
 }
