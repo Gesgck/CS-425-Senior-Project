@@ -82,6 +82,7 @@ public class enemyScript : MonoBehaviour
                 break;
             case State.Chasing:
                 MoveToward(lastSeenPosition);
+                UpdateVisionConeAim();
                 if (!CanSeePlayer() && Vector2.Distance(transform.position, lastSeenPosition) <= 0.05f)
                 {
                     currentState = State.Searching;
@@ -92,17 +93,35 @@ public class enemyScript : MonoBehaviour
                 //To be implemented later
 
                 currentState = State.Returning;
+                lastSeenPosition = homePosition;
+                UpdateVisionConeAim();
                 break;
 
             case State.Returning:
                 if (Vector2.Distance(transform.position, homePosition) <= 0.05f)
                 {
                     transform.position = homePosition;
+                    currentDir = homeDir;
                     currentState = State.Idle;
+                    UpdateFacingSprite(currentDir);
                 }
 
-                MoveToward(homePosition);
+                MoveToward(lastSeenPosition);
                 break;
+        }
+    }
+    private void UpdateVisionConeAim()
+    {
+        Vector2 currentPos = transform.position;
+        Vector2 desiredDir;
+
+        // Snap toward the player
+        desiredDir = lastSeenPosition - currentPos;
+      
+        if (desiredDir.sqrMagnitude > 0.0001f)
+        {
+            currentDir = desiredDir.normalized;
+            UpdateFacingSprite(currentDir);
         }
     }
 
@@ -150,6 +169,31 @@ public class enemyScript : MonoBehaviour
         transform.position = Vector2.MoveTowards(currentPos, destination, moveSpeed * Time.deltaTime);
     }
 
+    private void UpdateFacingSprite(Vector2 lookDir)
+    {
+        
+        if (lookDir.sqrMagnitude <= 0.0001f || spriteRenderer == null || directionalSprites == null || directionalSprites.Length < 4)
+        {
+            return;
+        }
+       
+        Vector2 dir = lookDir.normalized;
+        int spriteIndex;
+
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+        {
+            spriteIndex = dir.x > 0f ? 2 : 3; // 2: Right, 3: Left
+        }
+        else
+        {
+            spriteIndex = dir.y > 0f ? 1 : 0; // 1: Up, 0: Down
+        }
+        
+        if (directionalSprites[spriteIndex] != null)
+        {
+            spriteRenderer.sprite = directionalSprites[spriteIndex];
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
