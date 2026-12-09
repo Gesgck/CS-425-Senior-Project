@@ -4,7 +4,7 @@ public class StartMenuController : MonoBehaviour
 {
     public void OnPlayClick()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene("DialogScene");
     }
     public void OnQuitClick()
     {
@@ -16,7 +16,7 @@ public class StartMenuController : MonoBehaviour
 
     public void OnSettingsClick()
     {
-        //SceneManager.LoadScene("SettingsScene");
+        SceneManager.LoadScene("SettingsScene");
     }
 }
 

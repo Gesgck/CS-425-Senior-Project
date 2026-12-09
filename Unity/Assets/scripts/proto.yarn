@@ -11,7 +11,7 @@ Lucon: Your sons and daughters living the same life you lived? #line:Start-Lucon
 Lucon: No! #line:Start-Lucon-06
 Lucon: You have the wake up T #line:Start-Lucon-07
 
-<<LoadScene DialogScene>>
+<<LoadScene tragedy>>
 ===
 
 

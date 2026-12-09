@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: 620ae9f9fb30e7640bd62637ee8df93f
   - enabled: 1
+    path: Assets/Scenes/SettingsScene.unity
+    guid: db9e219594cee9d47959076670550db0
+  - enabled: 1
     path: Assets/Scenes/DialogScene.unity
     guid: 1a77edef5b7184e4cb743912655d2c77
   - enabled: 1
@@ -26,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CardScene.unity
     guid: e6f2010b97e57254b875eb0fbafabae7
+  - enabled: 1
+    path: Assets/Scenes/SettingsSceneInMap.unity
+    guid: 3a76330765a54f24693d5062f34b8c10
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
