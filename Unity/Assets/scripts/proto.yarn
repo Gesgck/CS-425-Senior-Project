@@ -2,7 +2,7 @@
 title: Start
 
 ---
-
+<<Reset>>
 Lucon: It has been centuries since we have seen true light #line:Start-Lucon-01
 Lucon: We are enveloped in the complete darkness that is the Interplanetary Confederation #line:Start-Lucon-02
 Lucon: And they will not stop until they have enslaved every populous of every star system #line:Start-Lucon-03
@@ -52,6 +52,7 @@ Narrator: NOW GO MAGGOT #line:Tutorial-Narrator-09
 
 title: TutorialTrans
 ---
+<<Reset>>
 Narrator: With the Tutorial completed you can now move onto the main story
 Narrator: Goodluck....
 <<LoadScene DialogScene>>

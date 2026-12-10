@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
+using Yarn.Unity;
 
 public class GameManager : MonoBehaviour
 {
@@ -62,5 +63,19 @@ public class GameManager : MonoBehaviour
         {
             collectedKeys.Add(keyID);
         }
+    }
+    [YarnCommand("Reset")]
+    public static void ResetCommand()
+    {
+        if (Instance != null)
+        {
+            Instance.ResetProgress();
+        }
+    }
+
+    public void ResetProgress()
+    {
+        collectedKeys.Clear();
+        defeatedEnemies.Clear();
     }
 }
