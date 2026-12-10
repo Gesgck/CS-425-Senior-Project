@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8502404597297824654, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  m_Sprite: {fileID: -2241668564501896960, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -133,7 +133,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.91, y: 1.31}
+    oldSize: {x: 0.39, y: 1.53}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -190,14 +190,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   uniqueEnemyID: 0
-  moveSpeed: 5
+  moveSpeed: 8
   turnSpeed: 10
   spriteRenderer: {fileID: 2871344790476727514}
   directionalSprites:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: -8502404597297824654, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -1688835325387430261, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -2241668564501896960, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
+  - {fileID: -4135264425914272680, guid: 95b7d916892479a4e830d6aefa1bdaf4, type: 3}
   currentDir: {x: 1, y: 0}
 --- !u!61 &5599833460263413199
 BoxCollider2D:
@@ -237,7 +237,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.91, y: 1.31}
+    oldSize: {x: 0.39, y: 1.53}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
