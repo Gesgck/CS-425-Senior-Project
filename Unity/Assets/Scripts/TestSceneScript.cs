@@ -21,11 +21,26 @@ public class TestSceneScript: MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            GameManager.Instance.ChangeScene("TestScene");
+            string currentScene = SceneManager.GetActiveScene().name;
+            if(currentScene == "tutorial")
+            {
+                GameManager.Instance.ChangeScene("tutorialTransition");
+
+            }
+            else
+            {
+                GameManager.Instance.ChangeScene("TestScene");
+            }
         }
+
     }
 
     public void ReturnToMenu()
+    {
+        SceneManager.LoadScene("Menu");
+    }
+
+    public void toStory()
     {
         SceneManager.LoadScene("Menu");
     }

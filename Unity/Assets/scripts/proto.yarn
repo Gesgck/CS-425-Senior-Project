@@ -49,3 +49,10 @@ Narrator: NOW GO MAGGOT #line:Tutorial-Narrator-09
 <<Start>>
 
 ===
+
+title: TutorialTrans
+---
+Narrator: With the Tutorial completed you can now move onto the main story
+Narrator: Goodluck....
+<<LoadScene DialogScene>>
+===
