@@ -72,12 +72,6 @@ public class turnManager : MonoBehaviour
         bool won = !playerDead;
         setText(won ? "Victory!" : "Defeat");
         onRoundEnded?.Invoke(won);
-<<<<<<< Updated upstream:Unity/Assets/Scripts/turnManager.cs
-        StartCoroutine(WaitAndRun());
-        if (won) SceneManager.LoadScene(GameManager.Instance.previousSceneName);
-        else SceneManager.LoadScene("Menu");
-        
-=======
 
         if (loadSceneOnEnd) StartCoroutine(endRound(won));
     }
@@ -90,7 +84,6 @@ public class turnManager : MonoBehaviour
             SceneManager.LoadScene(GameManager.Instance.previousSceneName);
         else
             SceneManager.LoadScene("Menu");
->>>>>>> Stashed changes:Unity/Assets/Scripts/Combat Scripts/turnManager.cs
     }
 
     private void setText(string s)
