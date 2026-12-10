@@ -654,8 +654,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 930ad94bc9d6f1e43a957dd33ef90f1a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: gameScripts::enemyCombatant
-  displayName: Combatant
-  maxHealth: 20
+  displayName: EVIL NASTY EVIL MAN
+  maxHealth: 50
   attack: 4
   speed: 5
   actDelay: 0.6
@@ -1415,7 +1415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: gameScripts::playerCombatant
   displayName: Talia
-  maxHealth: 20
+  maxHealth: 50
   attack: 4
   speed: 4
   handSize: 5

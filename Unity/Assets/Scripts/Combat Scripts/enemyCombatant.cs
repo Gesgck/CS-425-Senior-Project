@@ -9,7 +9,7 @@ public class enemyCombatant : combatant
     void Start()
     {
         target = FindAnyObjectByType<playerCombatant>();
-        onDeath += _ => gameObject.SetActive(false); // remove it from the scene when it dies
+        onDeath += _ => gameObject.SetActive(false);
     }
 
     protected override IEnumerator act()

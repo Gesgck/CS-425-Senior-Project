@@ -110,7 +110,7 @@ public abstract class combatant : MonoBehaviour
 
     private bool beginTurn()
     {
-        // Damage-over-time: deal damage equal to stacks, then lose a stack
+        // DOT effects: deal damage equal to stacks, then lose a stack
         foreach (Card.DamageType t in new[] { Card.DamageType.Burning, Card.DamageType.Poison })
         {
             int s = getStacks(t);

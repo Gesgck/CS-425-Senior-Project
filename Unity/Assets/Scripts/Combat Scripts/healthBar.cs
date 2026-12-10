@@ -5,9 +5,9 @@ using TMPro;
 public class healthBar : MonoBehaviour
 {
     [SerializeField] private combatant target;
-    [SerializeField] private Image fill;          // Image Type must be "Filled"
-    [SerializeField] private TMP_Text valueText;  // optional, "12/20"
-    [SerializeField] private TMP_Text statusText; // optional, "Burning 2  Slow 1"
+    [SerializeField] private Image fill;          
+    [SerializeField] private TMP_Text valueText;  
+    [SerializeField] private TMP_Text statusText;
     [SerializeField] private float smoothing = 8f;
 
     private float goal = 1f;
@@ -21,7 +21,7 @@ public class healthBar : MonoBehaviour
         target.onStatusChanged += refreshStatus;
 
         onHealth(target.health, target.maxHP);
-        fill.fillAmount = goal; // start at the right value instead of animating from 1
+        fill.fillAmount = goal; 
         refreshStatus();
     }
 
