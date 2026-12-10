@@ -53,9 +53,6 @@ public class playerCombatant : combatant
             else energy.gain(energyPerTurn);
         }
 
-        // No draw here: cards are drawn when one is played (see deckManager)
-
-        // Nothing to play: skip the turn
         if (hand != null && hand.hand.Count == 0) yield break;
 
         endRequested = false;

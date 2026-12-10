@@ -5,12 +5,11 @@ using TMPro;
 public class energyManager : MonoBehaviour
 {
     [SerializeField] private int maxEnergy = 6;
-    [SerializeField] private TMP_Text energyText;   // optional on-screen display
+    [SerializeField] private TMP_Text energyText;   
 
     public int currentEnergy { get; private set; }
     public int MaxEnergy => maxEnergy;
 
-    // (current, max): UI or card visuals can subscribe to this later
     public event Action<int, int> onEnergyChanged;
 
     void Start()
@@ -31,7 +30,6 @@ public class energyManager : MonoBehaviour
         return true;
     }
 
-    // Hook this to an End Turn button (or your turn system later)
     public void refill()
     {
         currentEnergy = maxEnergy;

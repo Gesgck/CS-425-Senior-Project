@@ -18,6 +18,8 @@ public class turnManager : MonoBehaviour
     public event Action<combatant> onTurnStarted;
     public event Action<combatant> onTurnEnded;
     public event Action<bool> onRoundEnded;
+    [SerializeField] private float endDelay = 3f;
+    [SerializeField] private bool loadSceneOnEnd = true;
 
     IEnumerator Start()
     {
@@ -70,19 +72,29 @@ public class turnManager : MonoBehaviour
         bool won = !playerDead;
         setText(won ? "Victory!" : "Defeat");
         onRoundEnded?.Invoke(won);
+<<<<<<< Updated upstream:Unity/Assets/Scripts/turnManager.cs
         StartCoroutine(WaitAndRun());
         if (won) SceneManager.LoadScene(GameManager.Instance.previousSceneName);
         else SceneManager.LoadScene("MapScene");
         
+=======
+
+        if (loadSceneOnEnd) StartCoroutine(endRound(won));
+    }
+
+    private IEnumerator endRound(bool won)
+    {
+        yield return new WaitForSeconds(endDelay);
+
+        if (won && GameManager.Instance != null)
+            SceneManager.LoadScene(GameManager.Instance.previousSceneName);
+        else
+            SceneManager.LoadScene("Menu");
+>>>>>>> Stashed changes:Unity/Assets/Scripts/Combat Scripts/turnManager.cs
     }
 
     private void setText(string s)
     {
         if (turnText != null) turnText.text = s;
-    }
-
-    IEnumerator WaitAndRun()
-    {
-       yield return new WaitForSeconds(3f);
     }
 }

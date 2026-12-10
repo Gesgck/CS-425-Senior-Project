@@ -14,7 +14,7 @@ public class handManager : MonoBehaviour
     public float fanSpread = -7.5f;
     public float horCardSpace = 118f;
     public float vertCardSpace = 38f;
-    public List<GameObject> hand = new List<GameObject>(); // list of cards in hand
+    public List<GameObject> hand = new List<GameObject>();
     public RectTransform playArea;
     public event Action<Card> onCardPlayed;
     public energyManager energy;

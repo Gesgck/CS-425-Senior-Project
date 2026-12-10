@@ -1,6 +1,16 @@
 {
-    "name": "PlayModeTests",
-    "optionalUnityReferences": [
-        "TestAssemblies"
+  "name": "PlayModeTests",
+  "references": [
+        "gameScripts", 
+        "UnityEngine.TestRunner", 
+        "UnityEditor.TestRunner"
+    ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+  "autoReferenced": false,
+  "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
     ]
 }
