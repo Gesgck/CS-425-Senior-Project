@@ -23,6 +23,12 @@ public class playermapScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+    if (MapPause.IsPaused)
+    {
+        rb.linearVelocity = Vector2.zero;
+        return;
+    }
+    
         rb.linearVelocity = moveInput * moveSpeed;
     }
 

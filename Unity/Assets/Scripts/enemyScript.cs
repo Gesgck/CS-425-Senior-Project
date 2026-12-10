@@ -67,6 +67,9 @@ public class enemyScript : MonoBehaviour
 
     private void Update()
     {
+        if (MapPause.IsPaused || player == null)
+            return;
+            
         if (player == null)
             return;
 

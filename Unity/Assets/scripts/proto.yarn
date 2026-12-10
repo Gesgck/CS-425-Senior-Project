@@ -30,3 +30,22 @@ Narrator: What is your name?
 Narrator: Goodluck {$username}...
 <<LoadScene MapScene>>
 ===
+
+
+
+title: TutorialStart
+---
+
+<<Pause>>
+Narrator: G-Goodmorning sleepyhead.... #line:Tutorial-Narrator-01
+Narrator: I Hope you... #line:Tutorial-Narrator-02
+Narrator: I MEAN GOODMORNING MAGGOT #line:Tutorial-Narrator-03
+Narrator: You've been sleeping so long that the rebellion almost forgot about you #line:Tutorial-Narrator-04
+Narrator: You know who didn't forget about you? #line:Tutorial-Narrator-05
+Narrator: THE CONFEDERATION #line:Tutorial-Narrator-06
+Narrator: Now Maggot, fight off all of The Confederation's soldiers #line:Tutorial-Narrator-07
+Narrator: While you do this I expect you to find a red key and escape #line:Tutorial-Narrator-08
+Narrator: NOW GO MAGGOT #line:Tutorial-Narrator-09
+<<Start>>
+
+===
