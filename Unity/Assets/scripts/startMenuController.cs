@@ -18,6 +18,11 @@ public class StartMenuController : MonoBehaviour
     {
         SceneManager.LoadScene("SettingsScene");
     }
+
+    public void OnTutorialClick()
+    {
+        SceneManager.LoadScene("tutorial");
+    }
 }
 
 
