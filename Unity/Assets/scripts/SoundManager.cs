@@ -21,11 +21,15 @@ public class SoundManager : MonoBehaviour
     public void ChangeVolume()
     {
         AudioListener.volume = volumeSlider.value;
+        Save();
+
     }
 
     private void Load()
     {
-        volumeSlider.value = PlayerPrefs.GetFloat("musicVolume");
+        float volume = PlayerPrefs.GetFloat("musicVolume", 1f); 
+        volumeSlider.value = volume;
+        AudioListener.volume = volume;
     }
 
     private void Save()
